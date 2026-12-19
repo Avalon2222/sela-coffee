@@ -9,7 +9,7 @@ export type Text = Record<Lang, string>;
 export const site = {
   name: "Sela Coffee & Roastery",
   shortName: "Sela",
-  url: "https://sela-coffee.vercel.app",
+  url: "https://sela-coffee-roastery.vercel.app",
   tagline: {
     id: "Kopi yang diseduh pelan-pelan, di rumah Jawa tua di Prawirotaman.",
     en: "Slow-brewed coffee in an old Javanese house in Prawirotaman.",

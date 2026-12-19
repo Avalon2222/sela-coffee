@@ -4,7 +4,7 @@
 
 > **Proyek konsep.** Sela Coffee & Roastery adalah bisnis fiktif. Website ini dibuat oleh [ADFA STONES](https://adfa-stones.vercel.app) untuk menunjukkan seperti apa website kafe yang siap dipakai sehari-hari.
 
-🔗 **Live:** https://sela-coffee.vercel.app
+🔗 **Live:** https://sela-coffee-roastery.vercel.app
 
 ![Halaman utama Sela Coffee](docs/home.webp)
 
