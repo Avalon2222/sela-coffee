@@ -43,6 +43,8 @@ Semua isi ada di `src/content/`, jadi mengganti kafe tidak perlu menyentuh kompo
 
 ### Barista virtual
 
+![Barista virtual Sela memasukkan pesanan ke keranjang](docs/chat.webp)
+
 Chatbot membaca data yang sama dengan website (`menu.ts`, `site.ts`, `copy.ts`), jadi harga dan jam buka tidak pernah beda.
 
 - **Mode cepat** (default, tanpa API key): aturan kata kunci di `src/lib/chat/quick.ts`. Paham pesanan seperti "2 kopi susu es sama 1 croissant pandan", rekomendasi sesuai mood (seger, manis, kuat, tanpa kafein, vegan, buat sarapan), jam buka, lokasi, parkir, WiFi, bayar, antar, dan reservasi.
