@@ -102,6 +102,13 @@ export function Menu() {
     });
   }, [active, query]);
 
+  /** Switching category from far down the list jumps back to the top of the results. */
+  const pick = (id: CategoryId | "all") => {
+    setActive(id);
+    const list = document.getElementById("menu-list");
+    if (list && list.getBoundingClientRect().top < 0) list.scrollIntoView({ block: "start" });
+  };
+
   const grouped = cats.map((c) => ({ ...c, items: results.filter((i) => i.category === c.id) })).filter((c) => c.items.length);
 
   return (
@@ -116,24 +123,24 @@ export function Menu() {
         </div>
 
         <div className="menu-tools">
-          <div className="chips" role="tablist" aria-label={t.menuKicker}>
-            <button type="button" role="tab" aria-selected={active === "all"} onClick={() => setActive("all")}>
-              {t.all}
-            </button>
-            {cats.map((c) => (
-              <button key={c.id} type="button" role="tab" aria-selected={active === c.id} onClick={() => setActive(c.id)}>
-                {c.label[lang]}
-              </button>
-            ))}
-          </div>
           <label className="search">
             <Icon name="search" size={17} />
             <span className="sr">{t.searchLabel}</span>
             <input type="search" placeholder={t.search} value={query} onChange={(e) => setQuery(e.target.value)} />
           </label>
+          <div className="chips" role="tablist" aria-label={t.menuKicker}>
+            <button type="button" role="tab" aria-selected={active === "all"} onClick={() => pick("all")}>
+              {t.all}
+            </button>
+            {cats.map((c) => (
+              <button key={c.id} type="button" role="tab" aria-selected={active === c.id} onClick={() => pick(c.id)}>
+                {c.label[lang]}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="menu-groups">
+        <div className="menu-groups" id="menu-list">
           {grouped.length ? (
             grouped.map((group) => (
               <div className="menu-group" key={group.id}>

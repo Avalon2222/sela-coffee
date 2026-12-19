@@ -882,20 +882,32 @@ em {
     display: none;
   }
 }
+.search {
+  order: 2;
+}
 @media (max-width: 860px) {
+  /* On phones the search scrolls away and only the category chips stay pinned. */
   .menu-tools {
-    position: static;
-    flex-direction: column;
-    align-items: stretch;
-    border-radius: 22px;
-    margin-inline: -8px;
-    padding: 10px 8px;
+    display: contents;
   }
   .search {
     width: 100%;
+    margin-bottom: 12px;
+  }
+  .chips {
+    position: sticky;
+    top: var(--header);
+    z-index: 20;
+    margin: 0 -20px 28px;
+    padding: 10px 20px;
+    background: rgba(251, 247, 240, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--line);
   }
 }
 .menu-groups {
+  scroll-margin-top: calc(var(--header) + 80px);
   display: grid;
   gap: 64px;
 }
@@ -1166,6 +1178,13 @@ em {
   color: var(--muted);
 }
 @media (max-width: 860px) {
+  .story-photo {
+    border-radius: var(--radius) var(--radius) 120px var(--radius);
+  }
+  .story-caption {
+    top: 16px;
+    bottom: auto;
+  }
   .story-grid {
     grid-template-columns: 1fr;
     gap: 40px;
