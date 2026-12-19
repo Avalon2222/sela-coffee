@@ -96,6 +96,8 @@ test("intents attach the right card in AI mode", () => {
 test("AI replies are cleaned, styled and get cards from bold names", () => {
   assert.equal(cleanReply("<think>hmm</think>Halo [catatan sistem: x] Kak"), "Halo  Kak");
   assert.equal(houseStyle("Kami buka sampai 22:00 ya, Kak.", "id"), "Kami buka sampai 22.00 ya, Kak.");
+  assert.equal(houseStyle("Yes, Kak! We have fast WiFi and you can work here.", "en"), "Yes! We have fast WiFi and you can work here.");
+  assert.equal(houseStyle("Kak, we close at 11 pm and you can stay.", "en"), "We close at 11 pm and you can stay.");
   assert.deepEqual(offeredItems("Coba **Croissant Pandan** atau **Kopi Susu Sela** ya."), ["croissant-pandan", "kopi-susu-sela"]);
   const history: ChatTurn[] = [{ role: "user", content: "rekomendasi dong" }];
   const answer = finish("Coba **Espresso Tonic**, segar banget.", [], history, "id");

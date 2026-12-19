@@ -65,9 +65,10 @@ export function cleanReply(text: unknown): string {
     .trim();
 }
 
-/** House style: Indonesian replies write times as 22.00, never 22:00. */
+/** House style: Indonesian replies write times as 22.00, never 22:00. English replies don't say "Kak". */
 export function houseStyle(reply: string, lang: Lang): string {
-  if ((detectLang(reply) ?? lang) !== "id") return reply;
+  // "Kak" is Indonesian; in English it reads odd.
+  if ((detectLang(reply) ?? lang) !== "id") return reply.replace(/,?\s+Kak\b(?=[!.,?])/g, "").replace(/\bKak,?\s+/g, "").replace(/^[a-z]/, (letter) => letter.toUpperCase());
   return reply.replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b/g, "$1.$2");
 }
 

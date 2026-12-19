@@ -34,6 +34,7 @@ export function knowledgeText(): string {
     `Facilities: ${copy.en.facilityList.join(", ")}. Pets welcome in the outdoor area. WiFi password is on the receipt.`,
     `Ordering on this site: the guest adds items to the cart (you can do it with add_to_cart), then checks out with name, pickup/dine-in/delivery and payment, and the order is sent as a WhatsApp message. Delivery within ${site.deliveryKm} km, fee confirmed by staff. Milk drinks can be made with oat milk (write it in the order note).`,
     `MENU, tax included. Each line: name, price in thousand rupiah: description (temperatures; tags; notes)\n${menuBlocks.join("\n")}`,
+    `Taste guide: sleepy or needs a boost = coffee with caffeine, never a caffeine-free drink. Not into bitter = milky, sweet coffees (Kopi Susu Sela, Es Kopi Pandan, Kopi Rempah). Strong = Flat White, Americano, a manual brew. Refreshing = Espresso Tonic, Es Kopi Pandan, Teh Rosella Madu. Caffeine-free = Wedang Uwuh, Teh Rosella Madu, Cokelat Sela. First visit = Kopi Susu Sela and Croissant Pandan.`,
     `FAQ\n${faq}`,
   ].join("\n");
 }
