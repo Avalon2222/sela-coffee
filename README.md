@@ -1,6 +1,6 @@
 # ☕ Sela Coffee & Roastery
 
-**Website kafe yang bukan cuma cantik, tapi langsung jualan.** Menu interaktif, keranjang, dan pesanan yang mendarat rapi di WhatsApp kasir, lengkap dengan jam ambil, cara bayar, dan nomor pesanan.
+**Website kafe yang bukan cuma cantik, tapi langsung jualan.** Menu interaktif, keranjang, pesanan yang mendarat rapi di WhatsApp kasir, dan barista virtual yang bisa ngobrol sekaligus memasukkan pesanan ke keranjang.
 
 > **Proyek konsep.** Sela Coffee & Roastery adalah bisnis fiktif. Website ini dibuat oleh [ADFA STONES](https://adfa-stones.vercel.app) untuk menunjukkan seperti apa website kafe yang siap dipakai sehari-hari.
 
@@ -10,7 +10,7 @@
 
 ## 🇬🇧 In English
 
-A concept website for a fictional specialty coffee shop in Yogyakarta. Guests browse the menu, choose hot or iced, add to a cart and send a ready-made order to the café's WhatsApp, with pickup time, payment method and an order number. Bilingual (Indonesian and English), fast, and built with Next.js.
+A concept website for a fictional specialty coffee shop in Yogyakarta. Guests browse the menu, choose hot or iced, add to a cart and send a ready-made order to the café's WhatsApp, with pickup time, payment method and an order number. A virtual barista (the coffee-cup button) answers questions, recommends from the real menu and puts orders straight into the cart. Bilingual (Indonesian and English), fast, and built with Next.js.
 
 ## Masalahnya
 
@@ -26,6 +26,7 @@ Banyak kafe kecil cuma punya Instagram dan foto menu yang di-zoom. Pelanggan har
 | **Pesan lewat WhatsApp**: nama, ambil / makan di sini / diantar, jam, cara bayar, catatan, nomor pesanan | Kasir menerima pesanan yang sudah rapi dan siap diproses |
 | **Status buka/tutup live** (zona WIB) dan **pre-order** saat kafe tutup | Tidak ada lagi "kak, masih buka?" |
 | **Jam buka, peta, petunjuk arah, fasilitas, FAQ** | Pertanyaan yang paling sering muncul sudah terjawab |
+| **Barista virtual** (tombol cangkir kopi): rekomendasi sesuai mood, jawab jam buka, lokasi, bayar, antar, dan langsung masukin pesanan ke keranjang ("2 kopi susu es sama 1 croissant pandan") | Pelanggan dilayani 24 jam, kasir tidak perlu membalas pertanyaan yang sama |
 | **Dua bahasa** (ID / EN) | Ramah wisatawan, cocok untuk kota seperti Yogyakarta |
 | **SEO lokal**: data terstruktur `CafeOrCoffeeShop` lengkap dengan menu, alamat, dan jam buka | Lebih mudah muncul di pencarian Google |
 
@@ -40,6 +41,14 @@ Semua isi ada di `src/content/`, jadi mengganti kafe tidak perlu menyentuh kompo
 - `copy.ts` untuk semua teks antarmuka dalam Bahasa Indonesia dan Inggris.
 - Foto ada di `src/images/` dan didaftarkan di `src/lib/images.ts`.
 
+### Barista virtual
+
+Chatbot membaca data yang sama dengan website (`menu.ts`, `site.ts`, `copy.ts`), jadi harga dan jam buka tidak pernah beda.
+
+- **Mode cepat** (default, tanpa API key): aturan kata kunci di `src/lib/chat/quick.ts`. Paham pesanan seperti "2 kopi susu es sama 1 croissant pandan", rekomendasi sesuai mood (seger, manis, kuat, tanpa kafein, vegan, buat sarapan), jam buka, lokasi, parkir, WiFi, bayar, antar, dan reservasi.
+- **Mode AI**: isi `GROQ_API_KEY` di environment variable. Model bahasa (OpenAI-compatible, default Groq `gpt-oss-120b`, bisa diganti lewat `CHAT_MODEL` / `CHAT_API_URL`) menjawab lebih luwes dan memanggil tool `add_to_cart`. Kartu menu, harga, dan isi keranjang tetap diambil dari data menu, bukan dari karangan model. Kalau model sedang sibuk, chatbot otomatis kembali ke mode cepat.
+- Percakapan hanya disimpan di browser pengunjung. API cuma menerima permintaan dari website sendiri dan dibatasi 30 pesan per 10 menit per pengunjung.
+
 ## Stack
 
 Next.js 16 (App Router) · React 19 · TypeScript · CSS biasa · font self-hosted (Fraunces + Inter) · tanpa tracker · Content Security Policy ketat · deploy di Vercel.
@@ -49,7 +58,7 @@ Next.js 16 (App Router) · React 19 · TypeScript · CSS biasa · font self-host
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # tes harga, jam buka, slot ambil, dan format pesan WhatsApp
+npm test           # tes harga, jam buka, slot ambil, format pesan WhatsApp, dan chatbot
 npm run typecheck
 npm run build
 ```

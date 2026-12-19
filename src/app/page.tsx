@@ -1,4 +1,5 @@
 import { CartDrawer, MobileCartBar } from "@/components/CartDrawer";
+import { ChatWidget } from "@/components/ChatWidget";
 import { DemoBar, Header } from "@/components/Header";
 import { Hero, Origins, Signatures } from "@/components/Hero";
 import { Menu } from "@/components/Menu";
@@ -68,6 +69,7 @@ export default function Home() {
       </main>
       <Footer />
       <MobileCartBar />
+      <ChatWidget />
       <CartDrawer />
     </>
   );

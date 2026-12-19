@@ -5,6 +5,7 @@ import { CartProvider } from "@/components/CartProvider";
 import { LangProvider } from "@/components/LangProvider";
 import { site } from "@/content/site";
 import "./globals.css";
+import "./chat.css";
 
 const serif = localFont({
   src: [
