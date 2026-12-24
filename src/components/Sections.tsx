@@ -249,7 +249,7 @@ export function Footer() {
           </a>
           . {t.footerRights}
         </p>
-        <p>© {new Date().getFullYear()} Sela Coffee & Roastery</p>
+        <p suppressHydrationWarning>© {new Date().getFullYear()} Sela Coffee & Roastery</p>
       </div>
     </footer>
   );

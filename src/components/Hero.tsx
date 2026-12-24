@@ -15,7 +15,7 @@ export function Hero() {
   const signature = findItem("kopi-susu-sela");
 
   return (
-    <section className="hero" id="top">
+    <section className="hero">
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <OpenBadge />
