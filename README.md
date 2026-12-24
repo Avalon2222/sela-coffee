@@ -2,7 +2,7 @@
 
 **Website kafe yang bukan cuma cantik, tapi langsung jualan.** Menu interaktif, keranjang, pesanan yang mendarat rapi di WhatsApp kasir, dan barista virtual yang bisa ngobrol sekaligus memasukkan pesanan ke keranjang.
 
-> **Proyek konsep.** Sela Coffee & Roastery adalah bisnis fiktif. Website ini dibuat oleh [ADFA STONES](https://adfa-stones.vercel.app) untuk menunjukkan seperti apa website kafe yang siap dipakai sehari-hari.
+> **Proyek konsep.** Sela Coffee & Roastery adalah bisnis fiktif. Website ini dibuat oleh [ADFA STONES](https://adfastones.com) untuk menunjukkan seperti apa website kafe yang siap dipakai sehari-hari.
 
 🔗 **Live:** https://sela-coffee-roastery.vercel.app
 
