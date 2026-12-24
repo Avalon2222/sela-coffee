@@ -44,7 +44,7 @@ export const site = {
   deliveryKm: 5,
   agency: {
     name: "ADFA STONES",
-    url: "https://adfa-stones.vercel.app",
+    url: "https://adfastones.com",
   },
 };
 
