@@ -23,6 +23,8 @@ const description =
   "Coffee shop dan roastery di rumah Jawa tua, Prawirotaman. Lihat menu, pesan lewat WhatsApp, ambil tanpa antre. Proyek konsep oleh ADFA STONES.";
 
 export const metadata: Metadata = {
+  // Demo untuk bisnis fiktif, jadi tidak perlu muncul di mesin pencari.
+  robots: { index: false, follow: false },
   metadataBase: new URL(site.url),
   title,
   description,
