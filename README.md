@@ -67,4 +67,4 @@ npm run build
 
 ## Lisensi
 
-Kode berlisensi MIT. Foto dibuat khusus untuk proyek konsep ini.
+Hak cipta dilindungi, bukan open source. Lihat [LICENSE](LICENSE). Foto dibuat khusus untuk proyek konsep ini.
